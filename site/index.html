@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Go Imports — do showroom à sua garagem</title>
+  <meta name="description" content="Role a página e voe pelo mundo da Go Imports: showroom, test drive, inspeção, consultoria e entrega." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#F3E7DC" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root, .sw-root {
+      --sw-bg: #F3E7DC;          /* == fundo das cenas */
+      --sw-ink: #1F2A44;         /* azul-marinho */
+      --sw-ink-soft: #565C69;
+      --sw-accent: #D9483B;      /* vermelho sinal */
+      --sw-font-display: 'Sora', system-ui, sans-serif;
+      --sw-font-body: 'Inter', system-ui, sans-serif;
+    }
+    html, body { margin: 0; background: var(--sw-bg); }
+    /* aviso de projeto de portfólio (botões sem destino real) */
+    .gi-note { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 200;
+      transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+      max-width: min(92vw, 420px); padding: 12px 18px; border-radius: 14px;
+      background: var(--sw-ink); color: var(--sw-bg); font: 500 .95rem/1.4 var(--sw-font-body);
+      text-align: center; box-shadow: 0 10px 30px rgba(31,42,68,.25); }
+    .gi-note.is-on { opacity: 1; transform: translate(-50%, 0); }
+    @media (prefers-reduced-motion: reduce) { .gi-note { transition: none; } }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div id="world"></div>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Go Imports', href: '#top' },
+      cta: { label: 'Agendar test drive', href: '#finale' },
+      hint: 'role para entrar',
+      diveScroll: 1.3,
+      connScroll: 0.9,
+      sections: [
+        {
+          id: 'showroom', label: 'Showroom',
+          still: 'assets/showroom.webp', stillMobile: 'assets/showroom-m.webp',
+          clip: 'assets/vid/showroom.mp4', clipMobile: 'assets/vid/showroom-m.mp4',
+          accent: '#D9483B', scroll: 1.6, linger: 0.4,
+          eyebrow: 'Bem-vindo à Go Imports',
+          title: 'Seu próximo carro começa aqui.',
+          body: 'Um showroom pensado para você escolher sem pressa.',
+          tags: ['Importados selecionados', 'Atendimento consultivo'],
+        },
+        {
+          id: 'testdrive', label: 'Test drive',
+          still: 'assets/testdrive.webp', stillMobile: 'assets/testdrive-m.webp',
+          clip: 'assets/vid/testdrive.mp4', clipMobile: 'assets/vid/testdrive-m.mp4',
+          accent: '#3C6E9E',
+          eyebrow: 'Sinta antes de decidir',
+          title: 'Dirija. Depois decida.',
+          body: 'Test drive no seu ritmo, no trajeto que você quiser.',
+          tags: ['Sem compromisso', 'Agendamento online'],
+        },
+        {
+          id: 'oficina', label: 'Inspeção',
+          still: 'assets/oficina.webp', stillMobile: 'assets/oficina-m.webp',
+          clip: 'assets/vid/oficina.mp4', clipMobile: 'assets/vid/oficina-m.mp4',
+          accent: '#3B3F46',
+          eyebrow: 'Procedência garantida',
+          title: '150 itens verificados.',
+          body: 'Cada carro passa por uma revisão completa antes de chegar até você.',
+          tags: ['Laudo cautelar', 'Garantia de 1 ano'],
+        },
+        {
+          id: 'consultoria', label: 'Financiamento',
+          still: 'assets/consultoria.webp', stillMobile: 'assets/consultoria-m.webp',
+          clip: 'assets/vid/consultoria.mp4', clipMobile: 'assets/vid/consultoria-m.mp4',
+          accent: '#A8742F',
+          eyebrow: 'Sem letras miúdas',
+          title: 'Um plano que cabe em você.',
+          body: 'Simulação clara, parcelas transparentes e o seu usado na troca.',
+          tags: ['Simulação na hora', 'Seu usado na troca'],
+        },
+        {
+          id: 'entrega', label: 'Entrega',
+          still: 'assets/entrega.webp', stillMobile: 'assets/entrega-m.webp',
+          clip: 'assets/vid/entrega.mp4', clipMobile: 'assets/vid/entrega-m.mp4',
+          accent: '#D9483B',
+          eyebrow: 'Momento de entrega',
+          title: 'A chave é sua.',
+          body: 'Entrega cerimonial, documentação pronta e tanque cheio.',
+          tags: ['Documentação pronta', 'Tanque cheio'],
+        },
+        {
+          id: 'finale', label: 'Seu carro',
+          still: 'assets/finale.webp', stillMobile: 'assets/finale-m.webp',
+          clip: 'assets/vid/finale.mp4', clipMobile: 'assets/vid/finale-m.mp4',
+          accent: '#1F2A44', scroll: 1.6, linger: 0.45,
+          eyebrow: 'Encontre o seu',
+          title: 'Agende seu test drive.',
+          body: 'Escolha o modelo, o dia e o horário. A gente cuida do resto.',
+          tags: [],
+          cta: { primary: { label: 'Agendar test drive', href: '#demo' },
+                 secondary: { label: 'Ver estoque', href: '#demo' } },
+        },
+      ],
+      connectors: [
+        'assets/vid/conn1.mp4', 'assets/vid/conn2.mp4', 'assets/vid/conn3.mp4',
+        'assets/vid/conn4.mp4', 'assets/vid/conn5.mp4',
+      ],
+      connectorsMobile: [
+        'assets/vid/conn1-m.mp4', 'assets/vid/conn2-m.mp4', 'assets/vid/conn3-m.mp4',
+        'assets/vid/conn4-m.mp4', 'assets/vid/conn5-m.mp4',
+      ],
+    });
+
+    // Links internos: "#finale" voa até a última cena (mesmo salto dos pontos laterais);
+    // "#demo" marca botões sem destino real: a loja é fictícia, então mostramos um aviso.
+    const note = document.createElement('div');
+    note.className = 'gi-note'; note.setAttribute('role', 'status'); note.setAttribute('aria-live', 'polite');
+    document.body.appendChild(note);
+    let noteTimer;
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href="#finale"], a[href="#demo"]');
+      if (!a) return;
+      e.preventDefault();
+      if (a.getAttribute('href') === '#finale') {
+        const dots = document.querySelectorAll('.sw-route__dot');
+        dots[dots.length - 1].click();
+        return;
+      }
+      note.textContent = 'A Go Imports é uma loja fictícia, criada como projeto de portfólio.';
+      note.classList.add('is-on');
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => note.classList.remove('is-on'), 3200);
+    });
+  </script>
+</body>
+</html>
