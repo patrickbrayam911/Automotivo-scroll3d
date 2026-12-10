@@ -71,6 +71,7 @@ scroll3d/
 | QA final no navegador (desktop e mobile) | ✅ feito em 09/12 com Chrome headless (`tools/qa.mjs`). Sem erros de JS. As 10 emendas batem no desktop e no mobile, e todos os vídeos são seekable. No mobile, servem os `-m.mp4` em 720×1280 e os pôsteres batem com o 1º quadro (39–43 dB). A barra de endereço não faz a página pular. Com redução de animações, nenhum vídeo é carregado. Capturas em `work/qa/`. Único erro: `favicon.ico` 404. |
 | Fluidez do scroll no desktop | ✅ 09/12. Num i3 de 2013 sem decodificação por hardware, o scroll travava: cada seek custava ~94 ms com GOP 8. Agora `enc()` gera 960 de largura, crf 22, all-intra (GOP 1), com ~31 ms por seek e o mesmo tamanho de arquivo. Os vídeos antigos estão em `work/orig/desk_gop8/`. O QA do desktop passou de novo (`work/qa/perf/`). |
 | Publicação | ✅ 09/12 no GitHub Pages: https://patrickbrayam911.github.io/Automotivo-scroll3d/ (repo `patrickbrayam911/Automotivo-scroll3d`, branch main). `.github/workflows/pages.yml` publica `site/` a cada push. `work/` e `.claude/` ficam fora (`.gitignore`). Os commits usam o e-mail noreply do GitHub, porque o e-mail pessoal é privado. QA no site publicado (desktop e mobile): sem erros e 11 vídeos seekable. Para rodar: `node tools/qa.mjs <modo> <saída> <url>`. |
+| Limpeza final | 09/12: a pasta `work/` foi apagada a pedido do usuário (raw, orig, frames, canvas e capturas de QA). Os caminhos `work/...` citados acima não existem mais. Para regerar vídeos, baixe de novo os brutos para `work/raw/` e rode `tools/process.sh`. |
 
 ## Histórico da sessão de 09/12
 
