@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const MODE = process.argv[2] || 'desktop';
 const OUT = process.argv[3] || '.';
 mkdirSync(OUT, { recursive: true });
-const URL_ = 'http://127.0.0.1:8765/';
+const URL_ = process.argv[4] || 'http://127.0.0.1:8765/';
 const PORT = 9300 + Math.floor(Math.random() * 500);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
