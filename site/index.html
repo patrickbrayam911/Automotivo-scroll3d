@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Go Imports — do showroom à sua garagem</title>
   <meta name="description" content="Role a página e voe pelo mundo da Go Imports: showroom, test drive, inspeção, consultoria e entrega." />
+  <link rel="canonical" href="https://patrickbrayam911.github.io/Automotivo-scroll3d/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Go Imports — do showroom à sua garagem" />
+  <meta property="og:description" content="Role a página e voe por um mundo em miniatura: showroom, test drive, inspeção, consultoria e entrega." />
+  <meta property="og:url" content="https://patrickbrayam911.github.io/Automotivo-scroll3d/" />
+  <meta property="og:image" content="https://patrickbrayam911.github.io/Automotivo-scroll3d/assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Diorama de argila do showroom da Go Imports" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -31,11 +42,40 @@
       text-align: center; box-shadow: 0 10px 30px rgba(31,42,68,.25); }
     .gi-note.is-on { opacity: 1; transform: translate(-50%, 0); }
     @media (prefers-reduced-motion: reduce) { .gi-note { transition: none; } }
+
+    /* Overrides da engine (ela fica intacta, igual à da skill; o CSS dela está em @layer sw).
+       Véu atrás da barra do topo: a marca ficava ilegível sobre interiores escuros (oficina). */
+    .sw-topbar::before { content: ""; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--sw-bg) 85%, transparent), transparent); }
+    /* Celular: na 1ª tela o diorama ocupa o meio da tela e o texto subia por cima dele.
+       Texto mais compacto (sem o "01 / 06", tags numa linha) para ele começar abaixo da ilha. */
+    @media (max-width: 860px) {
+      .sw-copy__num { display: none; }
+      .sw-copy__eyebrow { margin-top: 0; }
+      .sw-copy__tags { margin-top: 16px; gap: 6px; }
+      .sw-copy__tags li { font-size: .74rem; padding: 6px 11px; }
+    }
+    /* "role para entrar" sumia sobre a sombra da ilha no desktop. */
+    .sw-hint span { padding: 4px 12px; border-radius: 999px; color: var(--sw-ink);
+      background: color-mix(in srgb, var(--sw-bg) 80%, transparent); backdrop-filter: blur(6px); }
+    /* Toque: o ícone de rodinha de mouse não faz sentido e encostava nas tags. */
+    @media (hover: none) and (pointer: coarse) { .sw-hint i { display: none; } }
+    .gi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .gi-nojs { max-width: 720px; margin: 0 auto; padding: 48px 24px; color: var(--sw-ink); font-family: var(--sw-font-body); }
+    .gi-nojs img { width: 100%; height: auto; border-radius: 16px; }
   </style>
 </head>
 <body>
   <div id="top"></div>
+  <h1 class="gi-sr">Go Imports: do showroom à sua garagem</h1>
   <div id="world"></div>
+  <noscript>
+    <div class="gi-nojs">
+      <img src="assets/showroom.webp" alt="Diorama do showroom da Go Imports" width="1800" height="1195" />
+      <h2>Seu próximo carro começa aqui.</h2>
+      <p>Esta página é um passeio em vídeo controlado pela rolagem e precisa de JavaScript ativado.</p>
+    </div>
+  </noscript>
 
   <script src="scrub-engine.js"></script>
   <script>
@@ -118,6 +158,9 @@
         'assets/vid/conn4-m.mp4', 'assets/vid/conn5-m.mp4',
       ],
     });
+
+    // Os pontos da trilha lateral só têm um rótulo visual (escondido no celular): dá nome a eles.
+    document.querySelectorAll('.sw-route__dot').forEach(d => d.setAttribute('aria-label', d.textContent.trim()));
 
     // Links internos: "#finale" voa até a última cena (mesmo salto dos pontos laterais);
     // "#demo" marca botões sem destino real: a loja é fictícia, então mostramos um aviso.

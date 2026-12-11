@@ -7,7 +7,8 @@ Landing page de portfólio para uma concessionária **fictícia** de carros impo
 ## Como funciona
 - `site/`: o site estático (HTML + `scrub-engine.js`, sem dependências). Os vídeos são controlados pelo scroll (`currentTime`), com versões separadas para desktop (16:9, all-intra) e mobile (9:16).
 - `tools/process.sh`: converte os vídeos brutos em `site/assets` (encoding, pôsteres, quadros das emendas).
-- `tools/qa.mjs`: QA headless (Chrome via CDP) — emendas, erros de console, mobile e redução de movimento.
+- `tools/qa.mjs`: QA headless (Chrome via CDP) — emendas, erros de console, mobile e redução de movimento. Uso: `node tools/qa.mjs <desktop|mobile|reduced> <pasta> [url]`.
+- `tools/seams.sh`: mede o PSNR das 20 emendas direto nos vídeos publicados (precisa de ffmpeg).
 - `prompts.md`: prompts usados para gerar cenas e conectores.
 
 ## Rodar localmente

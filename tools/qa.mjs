@@ -1,7 +1,7 @@
 // Headless QA for the Go Imports scroll-world, over raw CDP.
 // usage: node qa.mjs <mode: desktop|mobile|reduced> <outdir>
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 
 const MODE = process.argv[2] || 'desktop';
 const OUT = process.argv[3] || '.';
@@ -10,7 +10,15 @@ const URL_ = process.argv[4] || 'http://127.0.0.1:8765/';
 const PORT = 9300 + Math.floor(Math.random() * 500);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-const chrome = spawn('/usr/bin/google-chrome', [
+// Chrome: $CHROME, or the first standard install found (Linux, macOS, Windows).
+const CHROME = process.env.CHROME || [
+  '/usr/bin/google-chrome', '/usr/bin/chromium',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+].find(p => existsSync(p));
+if (!CHROME) { console.error('Chrome não encontrado: defina a variável CHROME.'); process.exit(1); }
+const chrome = spawn(CHROME, [
   '--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${OUT}/profile`,
   '--no-first-run', '--no-default-browser-check', '--autoplay-policy=no-user-gesture-required',
   '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
