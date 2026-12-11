@@ -52,8 +52,16 @@
     @media (max-width: 860px) {
       .sw-copy__num { display: none; }
       .sw-copy__eyebrow { margin-top: 0; }
-      .sw-copy__tags { margin-top: 16px; gap: 6px; }
+      .sw-copy__tags { margin-top: 14px; gap: 6px; }
       .sw-copy__tags li { font-size: .74rem; padding: 6px 11px; }
+      /* Texto mais baixo e menor, para não cobrir o diorama no meio da tela,
+         e véu mais firme atrás dele (some junto com o texto: --sw-scrim). */
+      .sw-copy { bottom: calc(clamp(52px, 8dvh, 72px) + env(safe-area-inset-bottom)); }
+      .sw-hint { bottom: calc(12px + env(safe-area-inset-bottom)); }
+      .sw-copy__title { font-size: clamp(1.5rem, 6.4vw, 2.1rem); margin-top: 8px; }
+      .sw-copy__body { margin-top: 10px; font-size: .95rem; line-height: 1.45; }
+      .sw-copylayer::before { height: 48%;
+        background: linear-gradient(0deg, var(--sw-bg) 0%, color-mix(in srgb, var(--sw-bg) 90%, transparent) 55%, transparent 100%); }
     }
     /* "role para entrar" sumia sobre a sombra da ilha no desktop. */
     .sw-hint span { padding: 4px 12px; border-radius: 999px; color: var(--sw-ink);
@@ -149,12 +157,14 @@
                  secondary: { label: 'Ver estoque', href: '#demo' } },
         },
       ],
-      connectors: [
-        'assets/vid/conn1.mp4', 'assets/vid/conn2.mp4', 'assets/vid/conn3.mp4',
-        'assets/vid/conn4.mp4', 'assets/vid/conn5.mp4',
-      ],
+      // conn1-m saiu errado na geração (vira um galpão num deserto e corta para a pista).
+      // No celular, showroom -> test drive faz uma transição direta (conector desligado)
+      // até ele ser gerado de novo. Mesmo critério de celular da engine.
+      connectors: (matchMedia('(hover: none) and (pointer: coarse)').matches || matchMedia('(max-width: 860px)').matches)
+        ? [null, 'assets/vid/conn2.mp4', 'assets/vid/conn3.mp4', 'assets/vid/conn4.mp4', 'assets/vid/conn5.mp4']
+        : ['assets/vid/conn1.mp4', 'assets/vid/conn2.mp4', 'assets/vid/conn3.mp4', 'assets/vid/conn4.mp4', 'assets/vid/conn5.mp4'],
       connectorsMobile: [
-        'assets/vid/conn1-m.mp4', 'assets/vid/conn2-m.mp4', 'assets/vid/conn3-m.mp4',
+        null, 'assets/vid/conn2-m.mp4', 'assets/vid/conn3-m.mp4',
         'assets/vid/conn4-m.mp4', 'assets/vid/conn5-m.mp4',
       ],
     });
