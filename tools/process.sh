@@ -18,16 +18,16 @@ IDS=(showroom testdrive oficina consultoria entrega finale)
 
 newer() { [ ! -f "$2" ] || [ "$1" -nt "$2" ]; }   # src newer than dst (or dst missing)
 
-enc() {  # desktop: 960 wide, crf 22, all-intra (GOP 1): every seek decodes exactly one
-         # frame. GOP 8 measured ~94 ms/seek on a 2013 i3 without HW decode (choppy);
-         # all-intra 960 ~32 ms, at about the same file size.
+enc() {  # desktop: 960 wide, crf 23, GOP 4. Até 11/12 era all-intra (GOP 1, ~4,8 MB por
+         # mergulho): leve para decodificar, mas pesado para baixar; em 4G 10 de 11 cenas
+         # chegavam sem vídeo. GOP 4 corta pela metade (40 -> 20 MB) sem diferença visível.
   ffmpeg -v error -y -i "$1" -an -vf "scale=960:-2,unsharp=5:5:0.8:5:5:0.0" \
-    -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p \
-    -g 1 -movflags +faststart "$2" && echo "  enc  $(basename "$2")"
-}
-encm() { # mobile: 720 wide portrait, crf 23, GOP 4
-  ffmpeg -v error -y -i "$1" -an -vf "scale=720:-2,unsharp=5:5:0.6:5:5:0.0" \
     -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p \
+    -g 4 -keyint_min 4 -sc_threshold 0 -movflags +faststart "$2" && echo "  enc  $(basename "$2")"
+}
+encm() { # mobile: 720 wide portrait, crf 26, GOP 4 (crf 23 até 11/12; 25 -> 18 MB)
+  ffmpeg -v error -y -i "$1" -an -vf "scale=720:-2,unsharp=5:5:0.6:5:5:0.0" \
+    -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
     -g 4 -keyint_min 4 -sc_threshold 0 -movflags +faststart "$2" && echo "  encm $(basename "$2")"
 }
 frames() { # video prefix  -> prefix_first.png / prefix_last.png

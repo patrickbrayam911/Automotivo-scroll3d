@@ -73,6 +73,23 @@ scroll3d/
 | Publicação | ✅ 09/12 no GitHub Pages: https://patrickbrayam911.github.io/Automotivo-scroll3d/ (repo `patrickbrayam911/Automotivo-scroll3d`, branch main). `.github/workflows/pages.yml` publica `site/` a cada push. `work/` e `.claude/` ficam fora (`.gitignore`). Os commits usam o e-mail noreply do GitHub, porque o e-mail pessoal é privado. QA no site publicado (desktop e mobile): sem erros e 11 vídeos seekable. Para rodar: `node tools/qa.mjs <modo> <saída> <url>`. |
 | Limpeza final | 09/12: a pasta `work/` foi apagada a pedido do usuário (raw, orig, frames, canvas e capturas de QA). Os caminhos `work/...` citados acima não existem mais. Para regerar vídeos, baixe de novo os brutos para `work/raw/` e rode `tools/process.sh`. |
 
+## Revisão de 11/12 (comparada com a skill oficial `oso95/scroll-world`, commit 71cc36d)
+
+- `site/scrub-engine.js` é **idêntico** à engine mais recente da skill. Os ajustes ficaram em overrides CSS no `index.html` (a engine usa `@layer sw`), então dá para atualizar a engine só copiando o arquivo.
+- **Celular, 1ª tela:** o texto passava por cima do diorama. Agora o "01 / 06" fica escondido no celular, as tags ficam numa linha e o ícone de mouse do aviso de rolagem sai em telas de toque.
+- **Barra do topo:** ganhou um véu com a cor do fundo, porque a marca sumia sobre interiores escuros, como a oficina. O "role para entrar" ganhou um fundo, porque sumia sobre a sombra da ilha no desktop.
+- **Acessibilidade e compartilhamento:** os pontos da trilha lateral ganharam `aria-label`. A página ganhou um `h1` oculto, um `<noscript>`, as tags Open Graph e Twitter e a imagem `assets/og.jpg` (1200×630).
+- `tools/qa.mjs` acha o Chrome no Windows, no macOS e no Linux, ou usa a variável `CHROME`. Antes o caminho era fixo em `/usr/bin/google-chrome`.
+- **Novo `tools/seams.sh`:** mede as 20 emendas direto nos vídeos publicados. Resultado de 11/12: 17 emendas ≥ 18 dB. Três ficam abaixo: showroom→conn1 desktop (17,6), oficina→conn3 desktop (14,9) e consultoria→conn4 mobile (17,4). As três foram conferidas lado a lado e têm a mesma composição, com só ~2% de zoom e o detalhe mais suave. Pela calibração da skill, passam.
+- **Vídeos re-encodados (11/12) por causa do peso.** Medição com rede 4G simulada, rolando a página em ~24 s: a animação já rodava a ~59 fps, mas muitas cenas chegavam sem o vídeo baixado e mostravam a imagem parada até o vídeo entrar (10 de 11 no desktop, 5 de 11 no celular).
+  - **Desktop:** all-intra crf 22 passou para GOP 4 crf 23. O total caiu de 40 para 20 MB.
+  - **Mobile:** crf 23 passou para crf 26, mantendo GOP 4. O total caiu de 25 para 18 MB.
+  - **Qualidade:** ≥ 38,9 dB contra a versão anterior, sem diferença visível. As emendas não mudaram.
+  - **Depois do re-encode:** 1 de 11 cenas sem vídeo na chegada, no desktop e no celular. O primeiro vídeo aparece em 3,9 s no desktop (antes 6,2 s) e em 3,4 s no celular (antes 4,0 s).
+  - **Backup:** os vídeos anteriores estão em `work/orig/vid_antes_gop4/`.
+  - **Risco:** num PC antigo sem decodificação por hardware, cada seek custa mais que no all-intra. Se voltar a travar lá, teste GOP 2.
+- **Desvio da skill:** o desktop continua com 960 px de largura, e a skill pede a resolução nativa. Voltar a ela exige baixar de novo os brutos.
+
 ## Histórico da sessão de 09/12
 
 1. **Primeira tentativa de refazer `dive_showroom_m` e `dive_oficina_m`.** O usuário gerou os dois no Claude chat (`hf_20261209_023015_…` e `hf_20261209_023852_…`). Baixei e processei.
