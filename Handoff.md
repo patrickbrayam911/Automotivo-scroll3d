@@ -75,7 +75,18 @@ scroll3d/
 
 ## Revisão de 11/12 (comparada com a skill oficial `oso95/scroll-world`, commit 71cc36d)
 
-- `site/scrub-engine.js` é **idêntico** à engine mais recente da skill. Os ajustes ficaram em overrides CSS no `index.html` (a engine usa `@layer sw`), então dá para atualizar a engine só copiando o arquivo.
+- `site/scrub-engine.js` era idêntico à engine mais recente da skill. **Desde a tarde de 11/12 ela tem uma mudança própria**, marcada com `[Go Imports]` em `read()`:
+  - O texto some mais rápido e fica 100% visível no meio da cena. Antes ficava semitransparente por cima do vídeo.
+  - O véu de leitura acompanha o texto (`--sw-scrim`). Antes ficava sempre ligado e lavava o vídeo.
+  - Se a engine for atualizada a partir da skill, essa mudança precisa ser refeita.
+- **Bugs vistos num celular real (11/12) e corrigidos:**
+  - **Deserto:** o `conn1-m` saiu errado na geração. A câmera vira um galpão num deserto e depois corta para a pista. No celular esse conector está desligado (`null` em `connectors` e `connectorsMobile`) e showroom→test drive faz uma transição direta. **Para trazer o voo de volta, gere de novo o `conn_1_m`** com os quadros `showroom_m_last` e `testdrive_m_first`.
+  - **Imagem lavada:** era o véu de leitura sempre ligado.
+  - **Texto fantasma:** era o texto semitransparente por cima das cenas.
+  - **Texto sobre o diorama:** no celular, o texto agora é menor e fica mais baixo.
+- **Artefato de geração ainda presente:** no mergulho mobile da consultoria há vasos de planta flutuando acima do telhado. Corrigir exige gerar de novo.
+- O README foi refeito no estilo do projeto energia-solar, com as imagens em `docs/screenshots/` (fora do site publicado).
+- Ajustes de layout ficam em overrides CSS no `index.html` (a engine usa `@layer sw`).
 - **Celular, 1ª tela:** o texto passava por cima do diorama. Agora o "01 / 06" fica escondido no celular, as tags ficam numa linha e o ícone de mouse do aviso de rolagem sai em telas de toque.
 - **Barra do topo:** ganhou um véu com a cor do fundo, porque a marca sumia sobre interiores escuros, como a oficina. O "role para entrar" ganhou um fundo, porque sumia sobre a sombra da ilha no desktop.
 - **Acessibilidade e compartilhamento:** os pontos da trilha lateral ganharam `aria-label`. A página ganhou um `h1` oculto, um `<noscript>`, as tags Open Graph e Twitter e a imagem `assets/og.jpg` (1200×630).
